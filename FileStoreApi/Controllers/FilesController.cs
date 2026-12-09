@@ -15,6 +15,8 @@ namespace FileStoreApi.Controllers
             _fileStore = fileStore;
         }
 
+        [RequestSizeLimit(1_100_000_000)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 1_100_000_000)]
         [HttpPost("upload")]
         public async Task<IActionResult> Upload(IFormFile formFile)
         {
