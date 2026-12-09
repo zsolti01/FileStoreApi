@@ -13,6 +13,8 @@ namespace FileStoreApi
 
             builder.Services.AddDbContext<FilestoreContext>(o => o.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!));
 
+            builder.Services.AddScoped<MemoryStream>();
+
             // Add services to the container.
 
             builder.Services.AddControllers();
